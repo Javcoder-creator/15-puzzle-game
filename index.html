@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f6fb">
+  <meta name="description" content="Sokin va zamonaviy 15 Puzzle. Raqamlarni tartiblang, vaqtingizni va eng yaxshi natijangizni kuzating.">
+  <title>Fifteen — 15 Puzzle</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Fifteen bosh sahifa">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-copy"><strong>fifteen<span>.</span></strong><small>FOCUS, ONE MOVE AT A TIME</small></span>
+      </a>
+      <div class="top-actions">
+        <button class="icon-button" id="sound-toggle" type="button" aria-label="Ovozni o‘chirish" aria-pressed="true" title="Sound on">
+          <svg class="sound-on-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          <svg class="sound-off-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m17 9 5 6m0-6-5 6"/></svg>
+        </button>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Qorong‘i rejimni yoqish" aria-pressed="false" title="Light mode">
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.7 8.7 0 0 1 8.9 3.8a8.8 8.8 0 1 0 11.3 11.3Z"/></svg>
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> CLASSIC LOGIC · 4 × 4</div>
+        <h1 id="page-title">A little space<br class="mobile-break"> for <span>focus.</span></h1>
+        <p>Raqamlarni joyiga qo‘ying. Shoshilmang — har bir yurish muhim.</p>
+      </section>
+
+      <section class="stats-grid" aria-label="O‘yin statistikasi">
+        <article class="stat-card stat-time">
+          <div class="stat-heading"><span class="stat-icon clock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><span>TIME</span></div>
+          <strong class="stat-value" id="time-value">00:00</strong>
+          <span class="stat-caption" id="time-caption">Ready when you are</span>
+        </article>
+        <article class="stat-card stat-moves">
+          <div class="stat-heading"><span class="stat-icon move-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span><span>MOVES</span></div>
+          <strong class="stat-value" id="moves-value">0</strong>
+          <span class="stat-caption">Your current game</span>
+        </article>
+        <article class="stat-card stat-best">
+          <div class="stat-heading"><span class="stat-icon star-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg></span><span>BEST SCORE</span></div>
+          <strong class="stat-value" id="best-score-value">—</strong>
+          <span class="stat-caption">Your personal best</span>
+        </article>
+        <article class="stat-card stat-record">
+          <div class="stat-heading"><span class="stat-icon record-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 21h8m-4-4v4m-5-18h10v5a5 5 0 0 1-10 0V3Zm0 2H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4"/></svg></span><span>RECORD</span></div>
+          <strong class="stat-value" id="record-value">—</strong>
+          <span class="stat-caption">Fastest solve</span>
+        </article>
+      </section>
+
+      <section class="game-layout" aria-label="15 Puzzle o‘yini">
+        <div class="board-panel">
+          <div class="board-topline">
+            <div><span class="board-kicker">YOUR BOARD</span><h2>Make it click.</h2></div>
+            <span class="board-badge"><span class="live-dot"></span><span id="game-status">READY</span></span>
+          </div>
+          <div class="board-frame">
+            <div class="board" id="board" role="grid" aria-label="15 Puzzle doskasi. Bo‘sh joyga qo‘shni katakni strelka tugmalari bilan suring." tabindex="0">
+              <div class="empty-slot" id="empty-slot" aria-hidden="true"></div>
+            </div>
+            <div class="pause-overlay" id="pause-overlay" hidden>
+              <div class="pause-card"><span class="pause-symbol" aria-hidden="true">Ⅱ</span><strong>Paused</strong><span>Take your time.</span><button class="button button-light" id="overlay-resume" type="button">Resume game</button></div>
+            </div>
+          </div>
+          <div class="board-footer">
+            <span class="keyboard-hint"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> use arrow keys</span>
+            <span class="tile-distance"><span class="distance-dot"></span><span id="distance-value">15</span> MIN. STEPS</span>
+          </div>
+        </div>
+
+        <aside class="side-panel">
+          <div class="side-heading"><span class="side-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Zm7 11 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14Z"/></svg></span><span>THE CHALLENGE</span></div>
+          <h2>One empty space.<br>One clear goal.</h2>
+          <p class="side-description">Slide each tile into the empty space until the numbers read from 1 to 15.</p>
+
+          <div class="goal-preview" aria-label="Yakuniy tartib: 1 dan 15 gacha">
+            <div>1</div><div>2</div><div>3</div><div>4</div>
+            <div>5</div><div>6</div><div>7</div><div>8</div>
+            <div>9</div><div>10</div><div>11</div><div>12</div>
+            <div>13</div><div>14</div><div>15</div><div class="goal-empty"><span></span></div>
+          </div>
+          <div class="goal-caption"><span>THE GOAL</span><span>Order 1 → 15</span></div>
+
+          <div class="side-divider"></div>
+          <div class="side-controls">
+            <button class="button button-primary" id="new-game" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4.6 9A8 8 0 0 1 18 6l2 2M4 17v-5h5m10.4 3A8 8 0 0 1 6 18l-2-2"/></svg>
+              <span>New puzzle</span><span class="button-arrow" aria-hidden="true">↗</span>
+            </button>
+            <div class="secondary-actions">
+              <button class="button button-secondary" id="restart-game" type="button" title="Joriy boshqotirmani qayta boshlash">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.5m0-4v4h4"/></svg><span>Restart</span>
+              </button>
+              <button class="button button-secondary" id="pause-game" type="button" aria-pressed="false">
+                <svg class="pause-button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg>
+                <svg class="resume-button-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z"/></svg><span id="pause-label">Pause</span>
+              </button>
+            </div>
+          </div>
+          <button class="rules-link" id="open-rules" type="button"><span class="rules-question">?</span><span>How to play</span><span aria-hidden="true">↗</span></button>
+        </aside>
+      </section>
+
+      <footer class="page-footer"><span>TAKE A BREATH. FIND THE PATTERN.</span><span>MADE FOR A CLEARER MIND <span class="footer-sparkle">✳</span></span></footer>
+    </main>
+  </div>
+
+  <dialog class="modal" id="rules-dialog" aria-labelledby="rules-title">
+    <div class="modal-content">
+      <button class="modal-close" type="button" data-close="rules-dialog" aria-label="Yopish">×</button>
+      <div class="modal-mark rules-mark" aria-hidden="true">?</div>
+      <div class="modal-eyebrow">THE CLASSIC 15 PUZZLE</div>
+      <h2 id="rules-title">How to play</h2>
+      <p>Raqamlangan kataklarni 1 dan 15 gacha tartiblang. Har safar bo‘sh joyga yonma-yon turgan bitta katakni surishingiz mumkin.</p>
+      <ul class="rules-list">
+        <li><span>01</span><span>Katakni bosing yoki uni bo‘sh joy tomon suring.</span></li>
+        <li><span>02</span><span>Klaviaturadagi strelkalar bilan ham o‘ynashingiz mumkin.</span></li>
+        <li><span>03</span><span>Yangi boshqotirma har doim yechish mumkin bo‘lgan holatda yaratiladi.</span></li>
+      </ul>
+      <button class="button button-primary modal-action" type="button" data-close="rules-dialog">Got it</button>
+    </div>
+  </dialog>
+
+  <dialog class="modal win-modal" id="win-dialog" aria-labelledby="win-title">
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+    <div class="modal-content win-content">
+      <button class="modal-close" type="button" data-close="win-dialog" aria-label="Yopish">×</button>
+      <div class="win-medal" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M15 5h18l-3 13h-6l-6-4-3-9Z"/><path d="m33 5 3 13h-6m-15 0H9V5h6m0 13a9 9 0 0 0 18 0m-9 9v7m-7 7h14m-12 0v-7h10v7"/><circle cx="24" cy="18" r="5"/></svg></div>
+      <div class="modal-eyebrow">PUZZLE COMPLETE</div>
+      <h2 id="win-title">Beautifully done.</h2>
+      <p>Every number found its place. Take that clarity with you.</p>
+      <div class="win-results"><div><span>TIME</span><strong id="win-time">00:00</strong></div><div><span>MOVES</span><strong id="win-moves">0</strong></div><div><span>SCORE</span><strong id="win-score">0</strong></div></div>
+      <button class="button button-primary modal-action" id="win-new-game" type="button">Play another <span aria-hidden="true">↗</span></button>
+      <button class="text-button" type="button" data-close="win-dialog">Stay here</button>
+    </div>
+  </dialog>
+</body>
+</html>
